@@ -28,6 +28,7 @@ lib/caldotcom/configuration.rb         # Configuration (Data.define)
 lib/caldotcom/client.rb                # Client — resource accessors only
 lib/caldotcom/connection.rb            # HTTP transport (Net::HTTP), no domain knowledge
 lib/caldotcom/request.rb               # Request value object (verb, path, query, body, headers)
+lib/caldotcom/request_dispatch.rb      # RequestDispatch — verb dispatch + header application for one request
 lib/caldotcom/response.rb              # Envelope unwrapping + status dispatch
 lib/caldotcom/errors.rb                # Error hierarchy
 lib/caldotcom/scope.rb                 # Path scope value object (see §2)
