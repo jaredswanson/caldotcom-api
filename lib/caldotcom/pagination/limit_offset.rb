@@ -9,11 +9,16 @@ module Caldotcom
       end
 
       def self.next_params(prev_params, page_items, _envelope)
-        limit = prev_params[:limit]
-        return nil if limit && page_items.size < limit
-        return nil if page_items.empty?
+        return nil if stop?(prev_params, page_items)
 
         prev_params.merge(offset: (prev_params[:offset] || 0) + page_items.size)
+      end
+
+      def self.stop?(prev_params, page_items)
+        limit = prev_params[:limit]
+        return true if limit && page_items.size < limit
+
+        page_items.empty?
       end
     end
   end

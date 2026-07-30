@@ -35,18 +35,25 @@ class OrganizationScopeTest < Minitest::Test
     assert_equal 1, result.size
   end
 
-  def test_roles_permissions_triad
+  def stub_roles_permissions_endpoints
     @fake.stub_get("/v2/organizations/9/roles/r1/permissions", { status: "success", data: [] })
     @fake.stub_post("/v2/organizations/9/roles/r1/permissions", { status: "success", data: nil })
     @fake.stub_put("/v2/organizations/9/roles/r1/permissions", { status: "success", data: nil })
     @fake.stub_delete("/v2/organizations/9/roles/r1/permissions/p1", { status: "success", data: nil })
+  end
 
-    perms = @client.organizations(9).roles.permissions("r1")
-
-    assert_equal [], perms.list
+  def exercise_roles_permissions_triad(perms)
     perms.add(permissions: ["read"])
     perms.replace(permissions: ["read", "write"])
     perms.remove_one("p1")
+  end
+
+  def test_roles_permissions_triad
+    stub_roles_permissions_endpoints
+    perms = @client.organizations(9).roles.permissions("r1")
+
+    assert_empty perms.list
+    exercise_roles_permissions_triad(perms)
   end
 
   def test_roles_permissions_remove_returns_raw_body_no_envelope
@@ -86,6 +93,6 @@ class OrganizationScopeTest < Minitest::Test
 
     result = @client.organizations(9).teams(3).event_types.private_links(77).list
 
-    assert_equal [], result
+    assert_empty result
   end
 end

@@ -62,23 +62,17 @@ module Caldotcom
         Array(array).map { |hash| type_class.from_h(hash) }
       end
 
-      def paginate(strategy, path, params, type: nil, api_version: nil)
-        Pagination::Page.new(
-          connection: connection, path: path, params: params,
-          strategy: strategy_class(strategy), type: type, api_version: api_version
-        )
+      def paginate(strategy, path, params, **options)
+        query = Pagination::Page::Query.new(path: path, params: params, type: options[:type], api_version: options[:api_version])
+        Pagination::Page.new(connection: connection, strategy: strategy_class(strategy), query: query)
       end
 
       private
 
-      def run(verb, path, query: {}, body: nil, api_version: nil)
-        headers = api_version ? { api_version: api_version } : {}
-        connection.execute(Request.new(
-                              verb: verb, path: path.to_s,
-                              query: KeyTransform.camelize(query),
-                              body: KeyTransform.camelize(body),
-                              headers: headers
-                            ))
+      def run(verb, path, **options)
+        headers = options[:api_version] ? { api_version: options[:api_version] } : {}
+        connection.execute(Request.new(verb: verb, path: path.to_s, query: KeyTransform.camelize(options[:query] || {}),
+                                        body: KeyTransform.camelize(options[:body]), headers: headers))
       end
 
       def strategy_class(name)

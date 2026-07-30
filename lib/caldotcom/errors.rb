@@ -49,9 +49,9 @@ module Caldotcom
   class RateLimitError < ClientError
     attr_reader :retry_after
 
-    def initialize(status:, body: nil, request_id: nil, message: nil, retry_after: nil)
+    def initialize(retry_after: nil, **api_error_attrs)
       @retry_after = retry_after
-      super(status: status, body: body, request_id: request_id, message: message)
+      super(**api_error_attrs)
     end
   end
 
@@ -81,12 +81,10 @@ module Caldotcom
 
   # @return [Class] the ApiError subclass for the given HTTP status.
   def self.error_class_for(status)
-    STATUS_ERROR_CLASSES.fetch(status) do
-      case status
-      when 400..499 then ClientError
-      when 500..599 then ServerError
-      else ApiError
-      end
-    end
+    return STATUS_ERROR_CLASSES[status] if STATUS_ERROR_CLASSES.key?(status)
+    return ClientError if (400..499).cover?(status)
+    return ServerError if (500..599).cover?(status)
+
+    ApiError
   end
 end

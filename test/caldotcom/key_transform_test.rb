@@ -28,25 +28,15 @@ class KeyTransformTest < Minitest::Test
   end
 
   def test_recurses_into_nested_hashes
-    result = Caldotcom::KeyTransform.camelize(
-      event_type: { seats_per_time_slot: 2, location: { link_type: "video" } }
-    )
+    result = Caldotcom::KeyTransform.camelize(event_type: { seats_per_time_slot: 2, location: { link_type: "video" } })
 
-    assert_equal(
-      { "eventType" => { "seatsPerTimeSlot" => 2, "location" => { "linkType" => "video" } } },
-      result
-    )
+    assert_equal({ "eventType" => { "seatsPerTimeSlot" => 2, "location" => { "linkType" => "video" } } }, result)
   end
 
   def test_recurses_into_arrays_of_hashes
-    result = Caldotcom::KeyTransform.camelize(
-      attendees: [{ email_address: "a@x.com" }, { email_address: "b@x.com" }]
-    )
+    result = Caldotcom::KeyTransform.camelize(attendees: [{ email_address: "a@x.com" }, { email_address: "b@x.com" }])
 
-    assert_equal(
-      { "attendees" => [{ "emailAddress" => "a@x.com" }, { "emailAddress" => "b@x.com" }] },
-      result
-    )
+    assert_equal({ "attendees" => [{ "emailAddress" => "a@x.com" }, { "emailAddress" => "b@x.com" }] }, result)
   end
 
   def test_recurses_into_arrays_of_arrays
@@ -64,6 +54,6 @@ class KeyTransformTest < Minitest::Test
   end
 
   def test_passes_through_empty_hash
-    assert_equal({}, Caldotcom::KeyTransform.camelize({}))
+    assert_empty(Caldotcom::KeyTransform.camelize({}))
   end
 end

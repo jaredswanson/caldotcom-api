@@ -7,6 +7,7 @@ require_relative "caldotcom/key_transform"
 require_relative "caldotcom/request"
 require_relative "caldotcom/response"
 require_relative "caldotcom/configuration"
+require_relative "caldotcom/request_dispatch"
 require_relative "caldotcom/connection"
 require_relative "caldotcom/api_version"
 

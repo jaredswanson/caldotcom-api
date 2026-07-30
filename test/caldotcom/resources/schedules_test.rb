@@ -35,9 +35,7 @@ class SchedulesTest < Minitest::Test
   end
 
   def test_availability_nested_types_are_built
-    @fake.stub_get("/v2/schedules/1",
-                    { status: "success",
-                      data: { id: 1, name: "S", availability: [{ days: ["Monday"], startTime: "09:00" }] } })
+    @fake.stub_get("/v2/schedules/1", { status: "success", data: { id: 1, name: "S", availability: [{ days: ["Monday"], startTime: "09:00" }] } })
 
     result = @client.schedules.get(1)
 

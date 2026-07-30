@@ -33,3 +33,5 @@ Gemfile.lock
 .cc-os/
 .os-adr/
 graphify-out/
+
+.sdlc/tmp/

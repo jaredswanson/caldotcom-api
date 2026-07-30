@@ -13,11 +13,16 @@ module Caldotcom
 
       def self.next_params(prev_params, _page_items, envelope)
         pagination = envelope.is_a?(Hash) ? envelope[:pagination] : nil
-        return nil if pagination.nil?
-        return nil if pagination[:hasMore] == false
-        return nil if pagination[:nextCursor].nil?
+        return nil unless continues?(pagination)
 
         prev_params.merge(cursor: pagination[:nextCursor])
+      end
+
+      def self.continues?(pagination)
+        return false if pagination.nil?
+        return false if pagination[:hasMore] == false
+
+        !pagination[:nextCursor].nil?
       end
     end
   end

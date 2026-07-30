@@ -14,14 +14,14 @@ module Caldotcom
     # @return [Hash, Array, Object] the same structure with every Hash key
     #   camelised, recursing into nested Hashes and Arrays
     def camelize(value)
-      case value
-      when Hash
-        value.each_with_object({}) { |(k, v), h| h[camelize_key(k)] = camelize(v) }
-      when Array
-        value.map { |v| camelize(v) }
-      else
-        value
-      end
+      return camelize_hash(value) if value.is_a?(Hash)
+      return value.map { |v| camelize(v) } if value.is_a?(Array)
+
+      value
+    end
+
+    def camelize_hash(hash)
+      hash.each_with_object({}) { |(k, v), h| h[camelize_key(k)] = camelize(v) }
     end
 
     def camelize_key(key)

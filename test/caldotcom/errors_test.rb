@@ -9,18 +9,11 @@ class ErrorsTest < Minitest::Test
   end
 
   def test_error_class_for_maps_known_statuses
-    mapping = {
-      401 => Caldotcom::AuthenticationError,
-      403 => Caldotcom::PermissionError,
-      404 => Caldotcom::NotFoundError,
-      409 => Caldotcom::ConflictError,
-      422 => Caldotcom::UnprocessableEntityError,
-      429 => Caldotcom::RateLimitError
-    }
+    known_status_mapping.each { |status, klass| assert_equal klass, Caldotcom.error_class_for(status) }
+  end
 
-    mapping.each do |status, klass|
-      assert_equal klass, Caldotcom.error_class_for(status)
-    end
+  def known_status_mapping
+    { 401 => Caldotcom::AuthenticationError, 403 => Caldotcom::PermissionError, 404 => Caldotcom::NotFoundError, 409 => Caldotcom::ConflictError, 422 => Caldotcom::UnprocessableEntityError, 429 => Caldotcom::RateLimitError }
   end
 
   def test_error_class_for_falls_back_to_client_error_for_unmapped_4xx
@@ -65,8 +58,7 @@ class ErrorsTest < Minitest::Test
   end
 
   def test_api_error_exposes_status_code_body_and_request_id
-    @fake.stub_error(:get, "/v2/event-types/1", status: 404,
-                                                 error_body: { status: "error", error: { code: "NOT_FOUND", message: "nope" } })
+    @fake.stub_error(:get, "/v2/event-types/1", status: 404, error_body: { status: "error", error: { code: "NOT_FOUND", message: "nope" } })
 
     error = assert_raises(Caldotcom::NotFoundError) { @client.event_types.get(1) }
 
@@ -90,12 +82,15 @@ class ErrorsTest < Minitest::Test
   end
 
   def test_connection_error_hierarchy
-    assert Caldotcom::TimeoutError < Caldotcom::ConnectionError
-    assert Caldotcom::ConnectionError < Caldotcom::Error
-    assert Caldotcom::ConfigurationError < Caldotcom::Error
-    assert Caldotcom::ApiError < Caldotcom::Error
-    assert Caldotcom::ClientError < Caldotcom::ApiError
-    assert Caldotcom::ServerError < Caldotcom::ApiError
-    assert Caldotcom::ResponseError < Caldotcom::Error
+    assert_operator Caldotcom::TimeoutError, :<, Caldotcom::ConnectionError
+    assert_operator Caldotcom::ConnectionError, :<, Caldotcom::Error
+    assert_operator Caldotcom::ConfigurationError, :<, Caldotcom::Error
+  end
+
+  def test_api_error_hierarchy
+    assert_operator Caldotcom::ApiError, :<, Caldotcom::Error
+    assert_operator Caldotcom::ClientError, :<, Caldotcom::ApiError
+    assert_operator Caldotcom::ServerError, :<, Caldotcom::ApiError
+    assert_operator Caldotcom::ResponseError, :<, Caldotcom::Error
   end
 end

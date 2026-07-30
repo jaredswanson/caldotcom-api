@@ -9,16 +9,24 @@ class BookingsTest < Minitest::Test
     @client = client_with_fake_adapter(@fake)
   end
 
-  def test_list_sends_bookings_list_api_version_and_returns_typed_page
+  def stub_bookings_list_page
     @fake.stub_get("/v2/bookings",
                     { status: "success", data: [{ uid: "b1", status: "accepted" }],
                       pagination: { nextCursor: nil, hasMore: false } })
+  end
 
-    result = @client.bookings.list(status: "upcoming").to_a
-
+  def assert_bookings_list_payload(result)
     assert_equal 1, result.size
     assert_kind_of Caldotcom::Types::Booking, result.first
     assert_equal "b1", result.first.uid
+  end
+
+  def test_list_sends_bookings_list_api_version_and_returns_typed_page
+    stub_bookings_list_page
+
+    result = @client.bookings.list(status: "upcoming").to_a
+
+    assert_bookings_list_payload(result)
     assert_equal Caldotcom::ApiVersion::BOOKINGS_LIST, @fake.last_request.request_headers["cal-api-version"]
     assert_equal "upcoming", @fake.last_request.params["status"]
   end
@@ -32,13 +40,16 @@ class BookingsTest < Minitest::Test
     assert_equal Caldotcom::ApiVersion::BOOKINGS_V2, @fake.last_request.request_headers["cal-api-version"]
   end
 
-  def test_create_posts_body_and_returns_typed_booking
+  def create_booking_and_parsed_body
     @fake.stub_post("/v2/bookings", { status: "success", data: { uid: "new-1" } })
-
     result = @client.bookings.create(event_type_id: 5)
+    [result, JSON.parse(@fake.last_request.body)]
+  end
+
+  def test_create_posts_body_and_returns_typed_booking
+    result, body = create_booking_and_parsed_body
 
     assert_equal "new-1", result.uid
-    body = JSON.parse(@fake.last_request.body)
     assert_equal 5, body["eventTypeId"]
     refute body.key?("event_type_id")
   end
@@ -82,15 +93,23 @@ class BookingsTest < Minitest::Test
     assert_instance_of Caldotcom::Resources::EmailVerification, @client.bookings.verification
   end
 
-  def test_booking_predicates_reflect_raw_payload
-    recurring = Caldotcom::Types::Booking.from_h({ uid: "r1", recurringEventId: "rec-1" })
-    seated = Caldotcom::Types::Booking.from_h({ uid: "s1", seatUid: "seat-1" })
-    plain = Caldotcom::Types::Booking.from_h({ uid: "p1" })
+  def recurring_booking
+    Caldotcom::Types::Booking.from_h({ uid: "r1", recurringEventId: "rec-1" })
+  end
 
-    assert recurring.recurring?
-    refute recurring.seated?
-    assert seated.seated?
-    refute plain.recurring?
-    refute plain.seated?
+  def seated_booking
+    Caldotcom::Types::Booking.from_h({ uid: "s1", seatUid: "seat-1" })
+  end
+
+  def plain_booking
+    Caldotcom::Types::Booking.from_h({ uid: "p1" })
+  end
+
+  def test_booking_predicates_reflect_raw_payload
+    assert_predicate recurring_booking, :recurring?
+    refute_predicate recurring_booking, :seated?
+    assert_predicate seated_booking, :seated?
+    refute_predicate plain_booking, :recurring?
+    refute_predicate plain_booking, :seated?
   end
 end

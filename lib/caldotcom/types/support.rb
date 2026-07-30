@@ -15,10 +15,17 @@ module Caldotcom
       # @return [Object] an instance of klass
       def build(klass, hash, extra = {})
         hash ||= {}
-        normalized = hash.each_with_object({}) { |(key, value), memo| memo[underscore(key).to_sym] = value }
-        attrs = klass.members - %i[raw]
-        values = attrs.each_with_object({}) { |attr, memo| memo[attr] = normalized[attr] }
+        normalized = normalize(hash)
+        values = select_attrs(klass, normalized)
         klass.new(**values, **extra, raw: hash)
+      end
+
+      def normalize(hash)
+        hash.each_with_object({}) { |(key, value), memo| memo[underscore(key).to_sym] = value }
+      end
+
+      def select_attrs(klass, normalized)
+        (klass.members - %i[raw]).each_with_object({}) { |attr, memo| memo[attr] = normalized[attr] }
       end
 
       def underscore(key)

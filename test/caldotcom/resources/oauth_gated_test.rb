@@ -18,8 +18,7 @@ class OauthGatedTest < Minitest::Test
 
   def test_oauth_refresh_succeeds_with_secret
     client = client_with_fake_adapter(@fake, client_secret: "secret")
-    @fake.stub_post("/v2/oauth/client-1/refresh",
-                     { status: "success", data: { accessToken: "tok", refreshToken: "rtok" } })
+    @fake.stub_post("/v2/oauth/client-1/refresh", { status: "success", data: { accessToken: "tok", refreshToken: "rtok" } })
 
     result = client.oauth.refresh("client-1")
 
@@ -63,7 +62,7 @@ class OauthGatedTest < Minitest::Test
     client = client_with_fake_adapter(@fake)
     @fake.stub_get("/v2/oauth-clients", { status: "success", data: [] })
 
-    assert_equal [], client.oauth_clients.list
+    assert_empty client.oauth_clients.list
   end
 
   def test_x_cal_client_id_header_sent_when_configured

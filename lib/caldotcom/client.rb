@@ -9,26 +9,21 @@ module Caldotcom
   class Client
     attr_reader :configuration, :connection
 
+    CONFIGURATION_DEFAULTS = { base_url: "https://api.cal.com", client_id: nil, client_secret: nil, api_version: nil, timeout: 30, open_timeout: 10, max_retries: 2, user_agent: nil }.freeze
+
     # @param api_key [String, nil] overrides the global configuration
     # @param options [Hash] any other Configuration attribute to override
-    def initialize(api_key: nil, **options)
-      global = Caldotcom.configuration
-      merged = {
-        api_key: api_key || global&.api_key,
-        base_url: options[:base_url] || global&.base_url || "https://api.cal.com",
-        client_id: options[:client_id] || global&.client_id,
-        client_secret: options[:client_secret] || global&.client_secret,
-        api_version: options[:api_version] || global&.api_version,
-        timeout: options[:timeout] || global&.timeout || 30,
-        open_timeout: options[:open_timeout] || global&.open_timeout || 10,
-        max_retries: options[:max_retries] || global&.max_retries || 2,
-        user_agent: options[:user_agent] || global&.user_agent
-      }.compact
-      @configuration = Configuration.new(**merged)
+    def self.new(api_key: nil, **options)
+      configuration = Configuration.new(**merged_configuration_options(api_key, options))
+      raise ConfigurationError, "api_key is required" if configuration.api_key.nil? || configuration.api_key.to_s.empty?
+      super(configuration: configuration, connection: Connection.new(configuration))
+    end
 
-      raise ConfigurationError, "api_key is required" if @configuration.api_key.nil? || @configuration.api_key.to_s.empty?
-
-      @connection = Connection.new(@configuration)
+    # @param configuration [Configuration] already-built configuration
+    # @param connection [Connection] already-built connection for that configuration
+    def initialize(configuration:, connection:)
+      @configuration = configuration
+      @connection = connection
     end
 
     def me
@@ -126,6 +121,25 @@ module Caldotcom
     # Required id — there is no bare GET/POST /v2/organizations.
     def organizations(id)
       Resources::OrganizationScope.new(connection, Scope.new("/v2/organizations") / id)
+    end
+
+    class << self
+      private
+
+      def merged_configuration_options(api_key, options)
+        global = Caldotcom.configuration
+        values = { api_key: resolved(api_key, global, :api_key, nil) }
+        CONFIGURATION_DEFAULTS.each { |key, default| values[key] = resolved(options[key], global, key, default) }
+        values.compact
+      end
+
+      def resolved(explicit, global, key, default)
+        explicit || global_value(global, key) || default
+      end
+
+      def global_value(global, key)
+        global&.public_send(key)
+      end
     end
   end
 end
