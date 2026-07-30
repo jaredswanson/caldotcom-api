@@ -30,3 +30,6 @@ Thumbs.db
 # Added by git-context v0.4.0 (stack: ruby_gem)
 Gemfile.lock
 /.yardoc/
+.cc-os/
+.os-adr/
+graphify-out/

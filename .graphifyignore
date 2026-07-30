@@ -1,0 +1,12 @@
+# graphify's own output — avoid self-ingestion
+graphify-out/
+# VCS internals
+.git/
+# cc-os plugin per-project state (machine-managed)
+.cc-os/
+# fetched Cal.com OpenAPI spec dump — 1.4MB of machine-generated JSON, would flood the doc pass
+docs/openapi.json
+# machine-generated lockfile
+Gemfile.lock
+# yard docs cache
+.yardoc/
