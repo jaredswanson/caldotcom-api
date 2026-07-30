@@ -1,0 +1,32 @@
+/.bundle/
+/.yardoc
+/_yardoc/
+/coverage/
+/doc/
+/pkg/
+/spec/reports/
+/tmp/
+
+# rspec/minitest failure tracking
+.rspec_status
+
+# Gem build artifacts
+*.gem
+
+# IDE files
+.idea/
+*.swp
+*.swo
+
+# Environment files
+.env
+.env.local
+.env.*.local
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Added by git-context v0.4.0 (stack: ruby_gem)
+Gemfile.lock
+/.yardoc/
