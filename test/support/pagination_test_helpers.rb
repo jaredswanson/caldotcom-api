@@ -11,7 +11,7 @@ module TestSupport
     end
 
     def json_page_response(body)
-      [200, { "Content-Type" => "application/json" }, body.to_json]
+      [200, { 'Content-Type' => 'application/json' }, body.to_json]
     end
   end
 end

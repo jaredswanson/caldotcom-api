@@ -26,7 +26,7 @@ module Caldotcom
       end
 
       def default
-        to_type(Types::Schedule, unwrap(get_json(scope / "default", api_version: ApiVersion::SCHEDULES)))
+        to_type(Types::Schedule, unwrap(get_json(scope / 'default', api_version: ApiVersion::SCHEDULES)))
       end
     end
   end

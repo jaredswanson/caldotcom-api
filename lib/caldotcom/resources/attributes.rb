@@ -25,23 +25,23 @@ module Caldotcom
       end
 
       def options(attr_id)
-        AttributeOptions.new(connection, scope / attr_id / "options")
+        AttributeOptions.new(connection, scope / attr_id / 'options')
       end
 
       def options_by_slug(slug)
-        unwrap(get_json(scope / "options" / slug))
+        unwrap(get_json(scope / 'options' / slug))
       end
 
       def assignments(user_id, **params)
-        paginate(:limit_cursor, scope / "assignments" / user_id / "history", params)
+        paginate(:limit_cursor, scope / 'assignments' / user_id / 'history', params)
       end
 
       def sync_history(**params)
-        paginate(:limit_cursor, scope / "sync-history", params)
+        paginate(:limit_cursor, scope / 'sync-history', params)
       end
 
       def sync_history_for(user_id, **params)
-        paginate(:limit_cursor, scope / "sync-history" / "user" / user_id, params)
+        paginate(:limit_cursor, scope / 'sync-history' / 'user' / user_id, params)
       end
     end
   end

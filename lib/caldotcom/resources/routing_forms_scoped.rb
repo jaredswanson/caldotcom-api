@@ -10,7 +10,7 @@ module Caldotcom
       end
 
       def responses(form_id)
-        RoutingFormResponses.new(connection, scope / form_id / "responses")
+        RoutingFormResponses.new(connection, scope / form_id / 'responses')
       end
     end
   end

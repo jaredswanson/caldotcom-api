@@ -23,7 +23,7 @@ module Caldotcom
       @body = body
       @code = body.is_a?(Hash) ? body.dig(:error, :code) : nil
       @request_id = request_id
-      super(message || "HTTP #{status}#{@code ? " (#{@code})" : ""}")
+      super(message || "HTTP #{status}#{" (#{@code})" if @code}")
     end
   end
 
@@ -64,7 +64,7 @@ module Caldotcom
 
     def initialize(body:, message: nil)
       @body = body
-      super(message || body.dig(:error, :message) || "Cal.com reported an application error")
+      super(message || body.dig(:error, :message) || 'Cal.com reported an application error')
     end
   end
 

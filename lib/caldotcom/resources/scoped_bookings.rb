@@ -13,17 +13,17 @@ module Caldotcom
 
       # Team scope only.
       def references(booking_uid)
-        unwrap(get_json(scope / booking_uid / "references"))
+        unwrap(get_json(scope / booking_uid / 'references'))
       end
 
       # Org scope only.
       def report(**body)
-        unwrap(post_json(scope / "report", body))
+        unwrap(post_json(scope / 'report', body))
       end
 
       # Org scope only.
       def block(**body)
-        unwrap(post_json(scope / "block", body))
+        unwrap(post_json(scope / 'block', body))
       end
     end
   end

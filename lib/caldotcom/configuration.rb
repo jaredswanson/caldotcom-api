@@ -19,7 +19,7 @@ module Caldotcom
     private
 
     def default_attrs
-      { api_key: nil, base_url: "https://api.cal.com", client_id: nil, client_secret: nil,
+      { api_key: nil, base_url: 'https://api.cal.com', client_id: nil, client_secret: nil,
         api_version: nil, timeout: 30, open_timeout: 10, max_retries: 2,
         user_agent: "caldotcom-api/#{Caldotcom::VERSION}" }
     end

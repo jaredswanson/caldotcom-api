@@ -25,7 +25,7 @@ module Caldotcom
       end
 
       def reset_rotation(id)
-        unwrap(post_json(scope / id / "reset-rotation", {}))
+        unwrap(post_json(scope / id / 'reset-rotation', {}))
       end
     end
   end

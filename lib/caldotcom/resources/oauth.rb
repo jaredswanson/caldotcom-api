@@ -7,11 +7,14 @@ module Caldotcom
     class Oauth < Base
       def initialize(connection, scope, configuration:)
         super(connection, scope)
-        raise ConfigurationError, "client_secret is required for Caldotcom::Resources::Oauth" unless configuration.client_secret?
+        return if configuration.client_secret?
+
+        raise ConfigurationError,
+              'client_secret is required for Caldotcom::Resources::Oauth'
       end
 
       def refresh(client_id, **body)
-        to_type(Types::Tokens, unwrap(post_json(scope / client_id / "refresh", body)))
+        to_type(Types::Tokens, unwrap(post_json(scope / client_id / 'refresh', body)))
       end
     end
   end

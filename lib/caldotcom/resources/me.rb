@@ -13,11 +13,11 @@ module Caldotcom
       end
 
       def booking_limits
-        BookingLimits.new(connection, scope / "booking-limits")
+        BookingLimits.new(connection, scope / 'booking-limits')
       end
 
       def ooo
-        Ooo.new(connection, scope / "out-of-office")
+        Ooo.new(connection, scope / 'out-of-office')
       end
     end
   end

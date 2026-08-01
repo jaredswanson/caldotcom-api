@@ -9,27 +9,27 @@ module Caldotcom
       end
 
       def connect(app)
-        raw(post_json(scope / app / "connect", {}))
+        raw(post_json(scope / app / 'connect', {}))
       end
 
       def disconnect(app)
-        unwrap(delete_json(scope / app / "disconnect"))
+        unwrap(delete_json(scope / app / 'disconnect'))
       end
 
       def auth_url(app)
-        raw(get_json(scope / app / "oauth" / "auth-url"))
+        raw(get_json(scope / app / 'oauth' / 'auth-url'))
       end
 
       def oauth_callback(app, **params)
-        raw(get_json(scope / app / "oauth" / "callback", params))
+        raw(get_json(scope / app / 'oauth' / 'callback', params))
       end
 
-      def set_default(app)
-        unwrap(post_json(scope / app / "default", {}))
+      def make_default(app)
+        unwrap(post_json(scope / app / 'default', {}))
       end
 
       def default
-        to_type(Types::ConferencingApp, unwrap(get_json(scope / "default")))
+        to_type(Types::ConferencingApp, unwrap(get_json(scope / 'default')))
       end
     end
   end

@@ -19,51 +19,51 @@ module Caldotcom
       end
 
       def invite(**body)
-        unwrap(post_json(scope / "invite", body))
+        unwrap(post_json(scope / 'invite', body))
       end
 
       def bookings
-        ScopedBookings.new(connection, scope / "bookings")
+        ScopedBookings.new(connection, scope / 'bookings')
       end
 
       def event_types
-        EventTypes.new(connection, scope / "event-types")
+        EventTypes.new(connection, scope / 'event-types')
       end
 
       def memberships
-        Memberships.new(connection, scope / "memberships")
+        Memberships.new(connection, scope / 'memberships')
       end
 
       def roles
-        Roles.new(connection, scope / "roles")
+        Roles.new(connection, scope / 'roles')
       end
 
       def routing_forms
-        RoutingFormsScoped.new(connection, scope / "routing-forms")
+        RoutingFormsScoped.new(connection, scope / 'routing-forms')
       end
 
       def schedules
-        Schedules.new(connection, scope / "schedules")
+        Schedules.new(connection, scope / 'schedules')
       end
 
       def workflows
-        Workflows.new(connection, scope / "workflows")
+        Workflows.new(connection, scope / 'workflows')
       end
 
       def verified_resources
-        VerifiedResources.new(connection, scope / "verified-resources")
+        VerifiedResources.new(connection, scope / 'verified-resources')
       end
 
       def conferencing
-        Conferencing.new(connection, scope / "conferencing")
+        Conferencing.new(connection, scope / 'conferencing')
       end
 
       def stripe
-        Stripe.new(connection, scope / "stripe")
+        Stripe.new(connection, scope / 'stripe')
       end
 
       def users(user_id)
-        UserScope.new(connection, scope / "users" / user_id)
+        UserScope.new(connection, scope / 'users' / user_id)
       end
     end
   end

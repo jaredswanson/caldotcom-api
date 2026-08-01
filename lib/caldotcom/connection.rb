@@ -1,7 +1,7 @@
 # frozen_string_literal: true
 
-require "faraday"
-require "json"
+require 'faraday'
+require 'json'
 
 module Caldotcom
   # HTTP transport. Knows Faraday, headers, retries, and timeouts. Knows
@@ -29,8 +29,11 @@ module Caldotcom
     def attempt_request(request, attempt)
       faraday_response = with_transport_errors { RequestDispatch.new(request, faraday, configuration).call }
       status = faraday_response.status
-      return Response.new(status: status, body: parse_body(faraday_response.body), request_id: faraday_response.headers["x-request-id"]) if status < 400
-      return nil if retry_delay(status, attempt)
+      if status < 400
+        return Response.new(status: status, body: parse_body(faraday_response.body),
+                            request_id: faraday_response.headers['x-request-id'])
+      end
+      return nil if retry_delay?(status, attempt)
 
       raise error_for(faraday_response)
     end
@@ -47,7 +50,7 @@ module Caldotcom
       status == 429 || status >= 500
     end
 
-    def retry_delay(status, attempt)
+    def retry_delay?(status, attempt)
       return false unless retryable?(status) && attempt < configuration.max_retries
 
       sleep(backoff(attempt + 1))
@@ -65,14 +68,14 @@ module Caldotcom
 
     def error_attributes(klass, faraday_response)
       attrs = { status: faraday_response.status, body: parse_body(faraday_response.body),
-                request_id: faraday_response.headers["x-request-id"] }
+                request_id: faraday_response.headers['x-request-id'] }
       return attrs unless klass == RateLimitError
 
-      attrs.merge(retry_after: faraday_response.headers["retry-after"])
+      attrs.merge(retry_after: faraday_response.headers['retry-after'])
     end
 
     def parse_body(raw_body)
-      return nil if raw_body.nil? || raw_body == ""
+      return nil if raw_body.nil? || raw_body == ''
 
       deep_symbolize(parsed_json(raw_body))
     end
@@ -99,13 +102,13 @@ module Caldotcom
     end
 
     def normalized_base_url
-      configuration.base_url.end_with?("/") ? configuration.base_url : "#{configuration.base_url}/"
+      configuration.base_url.end_with?('/') ? configuration.base_url : "#{configuration.base_url}/"
     end
 
     def configure_faraday(conn)
       conn.options.timeout = configuration.timeout
       conn.options.open_timeout = configuration.open_timeout
-      conn.headers["User-Agent"] = configuration.user_agent
+      conn.headers['User-Agent'] = configuration.user_agent
       conn.adapter Faraday.default_adapter
     end
   end

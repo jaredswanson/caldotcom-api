@@ -25,7 +25,7 @@ module Caldotcom
       end
 
       def routing_form
-        RoutingFormWorkflows.new(connection, scope / "routing-form")
+        RoutingFormWorkflows.new(connection, scope / 'routing-form')
       end
     end
   end

@@ -30,19 +30,19 @@ module Caldotcom
       end
 
       # Yields each item across all pages, fetching lazily.
-      def each
+      def each(&block)
         return enum_for(:each) unless block_given?
 
         each_page do |items|
-          items.each { |item| yield item }
+          items.each(&block)
         end
       end
 
       # Yields each page's items as an Array.
-      def each_page(&block)
+      def each_page(&)
         return enum_for(:each_page) unless block_given?
 
-        paginate(@strategy.first_params(@query.params), 1, &block)
+        paginate(@strategy.first_params(@query.params), 1, &)
       end
 
       private
@@ -67,7 +67,8 @@ module Caldotcom
 
       def build_request(query_params)
         api_version = @query.api_version
-        Request.new(verb: :get, path: @query.path.to_s, query: query_params, headers: api_version ? { api_version: api_version } : {})
+        Request.new(verb: :get, path: @query.path.to_s, query: query_params,
+                    headers: api_version ? { api_version: api_version } : {})
       end
     end
   end

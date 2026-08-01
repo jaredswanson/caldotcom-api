@@ -5,11 +5,11 @@ module Caldotcom
     # Mounted under /v2/calendars/ics-feed
     class IcsFeed < Base
       def save(**body)
-        raw(post_json(scope / "save", body))
+        raw(post_json(scope / 'save', body))
       end
 
       def check(**params)
-        raw(get_json(scope / "check", params))
+        raw(get_json(scope / 'check', params))
       end
     end
   end

@@ -10,7 +10,7 @@ module Caldotcom
       end
 
       def reservations
-        SlotReservations.new(connection, scope / "reservations")
+        SlotReservations.new(connection, scope / 'reservations')
       end
     end
   end

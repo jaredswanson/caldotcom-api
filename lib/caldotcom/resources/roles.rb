@@ -26,7 +26,7 @@ module Caldotcom
       end
 
       def permissions(role_id)
-        Permissions.new(connection, scope / role_id / "permissions")
+        Permissions.new(connection, scope / role_id / 'permissions')
       end
     end
   end

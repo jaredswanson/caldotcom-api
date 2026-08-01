@@ -28,12 +28,12 @@ module Caldotcom
 
       # Org-scope only: GET /organizations/{orgId}/teams/me
       def mine
-        to_type(Types::Team, unwrap(get_json(scope / "me")))
+        to_type(Types::Team, unwrap(get_json(scope / 'me')))
       end
 
       # Org-scope only: GET /organizations/{orgId}/teams/event-types
       def event_types
-        EventTypes.new(connection, scope / "event-types")
+        EventTypes.new(connection, scope / 'event-types')
       end
     end
   end

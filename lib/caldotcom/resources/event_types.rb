@@ -26,23 +26,23 @@ module Caldotcom
       end
 
       def history(id)
-        paginate(:limit_cursor, scope / id / "history", {})
+        paginate(:limit_cursor, scope / id / 'history', {})
       end
 
       def scheduling_config(id)
-        unwrap(get_json(scope / id / "scheduling-config"))
+        unwrap(get_json(scope / id / 'scheduling-config'))
       end
 
       def crm_sync_errors(id)
-        paginate(:limit_cursor, scope / id / "crm-sync-errors", {})
+        paginate(:limit_cursor, scope / id / 'crm-sync-errors', {})
       end
 
       def webhooks(event_type_id)
-        Webhooks.new(connection, scope / event_type_id / "webhooks")
+        Webhooks.new(connection, scope / event_type_id / 'webhooks')
       end
 
       def private_links(event_type_id)
-        PrivateLinks.new(connection, scope / event_type_id / "private-links")
+        PrivateLinks.new(connection, scope / event_type_id / 'private-links')
       end
     end
   end

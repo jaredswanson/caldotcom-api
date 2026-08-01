@@ -1,7 +1,7 @@
 # frozen_string_literal: true
 
-require "faraday"
-require "json"
+require 'faraday'
+require 'json'
 
 module TestSupport
   # Fake HTTP adapter for contract tests.
@@ -22,7 +22,7 @@ module TestSupport
   # the same Env object for both the outgoing request and the incoming
   # response, mutating `env.body` in place — so FakeAdapter captures a copy
   # of the fields that matter at request time, before that mutation happens.
-  CapturedRequest = Struct.new(:method, :url, :params, :body, :request_headers)
+  CapturedRequest = Struct.new(:http_method, :url, :params, :body, :request_headers)
 
   class FakeAdapter
     attr_reader :requests
@@ -57,7 +57,7 @@ module TestSupport
     # @param status [Integer]
     # @param error_body [Hash, nil] defaults to a Cal.com-shaped error envelope
     def stub_error(method, path, status:, error_body: nil)
-      body = error_body || { status: "error", error: { code: "ERROR", message: "boom" } }
+      body = error_body || { status: 'error', error: { code: 'ERROR', message: 'boom' } }
       register(method, path, body, status: status, headers: {})
     end
 
@@ -79,7 +79,7 @@ module TestSupport
     end
 
     def build_response(response_body, status, headers)
-      body = response_body.nil? ? "" : response_body.to_json
+      body = response_body.nil? ? '' : response_body.to_json
       [status, default_headers.merge(headers), body]
     end
 
@@ -91,7 +91,7 @@ module TestSupport
     end
 
     def default_headers
-      { "Content-Type" => "application/json" }
+      { 'Content-Type' => 'application/json' }
     end
   end
 end

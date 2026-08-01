@@ -26,7 +26,7 @@ module Caldotcom
       end
 
       def force_refresh(user_id)
-        to_type(Types::Tokens, unwrap(post_json(scope / user_id / "force-refresh", {})))
+        to_type(Types::Tokens, unwrap(post_json(scope / user_id / 'force-refresh', {})))
       end
     end
   end

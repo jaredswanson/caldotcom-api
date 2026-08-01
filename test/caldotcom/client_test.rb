@@ -1,6 +1,6 @@
 # frozen_string_literal: true
 
-require "test_helper"
+require 'test_helper'
 
 class ClientTest < Minitest::Test
   def test_raises_configuration_error_without_api_key
@@ -10,9 +10,9 @@ class ClientTest < Minitest::Test
   end
 
   def test_accepts_explicit_api_key
-    client = Caldotcom::Client.new(api_key: "explicit-key")
+    client = Caldotcom::Client.new(api_key: 'explicit-key')
 
-    assert_equal "explicit-key", client.configuration.api_key
+    assert_equal 'explicit-key', client.configuration.api_key
   end
 
   def test_root_accessors_are_memoised
@@ -34,7 +34,7 @@ class ClientTest < Minitest::Test
 
     scope = client.teams(42)
     assert_instance_of Caldotcom::Resources::TeamScope, scope
-    refute_same scope, client.teams(42), "scoped accessors must not be memoised"
+    refute_same scope, client.teams(42), 'scoped accessors must not be memoised'
   end
 
   def test_organizations_requires_id
@@ -57,7 +57,7 @@ class ClientTest < Minitest::Test
   end
 
   def test_oauth_accessor_succeeds_with_client_secret
-    client = test_client(client_secret: "secret")
+    client = test_client(client_secret: 'secret')
 
     assert_instance_of Caldotcom::Resources::Oauth, client.oauth
   end
@@ -65,14 +65,14 @@ class ClientTest < Minitest::Test
   def test_oauth_clients_users_and_webhooks_require_client_secret
     client = test_client
 
-    assert_raises(Caldotcom::ConfigurationError) { client.oauth_clients.users("c1") }
-    assert_raises(Caldotcom::ConfigurationError) { client.oauth_clients.webhooks("c1") }
+    assert_raises(Caldotcom::ConfigurationError) { client.oauth_clients.users('c1') }
+    assert_raises(Caldotcom::ConfigurationError) { client.oauth_clients.webhooks('c1') }
   end
 
   def test_oauth_clients_users_and_webhooks_succeed_with_client_secret
-    client = test_client(client_secret: "secret")
+    client = test_client(client_secret: 'secret')
 
-    assert_instance_of Caldotcom::Resources::ManagedUsers, client.oauth_clients.users("c1")
-    assert_instance_of Caldotcom::Resources::Webhooks, client.oauth_clients.webhooks("c1")
+    assert_instance_of Caldotcom::Resources::ManagedUsers, client.oauth_clients.users('c1')
+    assert_instance_of Caldotcom::Resources::Webhooks, client.oauth_clients.webhooks('c1')
   end
 end

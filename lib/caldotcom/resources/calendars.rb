@@ -9,39 +9,39 @@ module Caldotcom
       end
 
       def busy_times(**params)
-        to_types(Types::BusyTime, unwrap(get_json(scope / "busy-times", params)))
+        to_types(Types::BusyTime, unwrap(get_json(scope / 'busy-times', params)))
       end
 
       def connect(calendar)
-        raw(get_json(scope / calendar / "connect"))
+        raw(get_json(scope / calendar / 'connect'))
       end
 
       def save(calendar, **params)
-        raw(get_json(scope / calendar / "save", params))
+        raw(get_json(scope / calendar / 'save', params))
       end
 
       def check(calendar)
-        raw(get_json(scope / calendar / "check"))
+        raw(get_json(scope / calendar / 'check'))
       end
 
       def credentials(calendar, **body)
-        unwrap(post_json(scope / calendar / "credentials", body))
+        unwrap(post_json(scope / calendar / 'credentials', body))
       end
 
       def disconnect(calendar, **body)
-        unwrap(post_json(scope / calendar / "disconnect", body))
+        unwrap(post_json(scope / calendar / 'disconnect', body))
       end
 
       def ics_feed
-        IcsFeed.new(connection, scope / "ics-feed")
+        IcsFeed.new(connection, scope / 'ics-feed')
       end
 
       def event(calendar, uid)
-        unwrap(get_json(scope / calendar / "event" / uid))
+        unwrap(get_json(scope / calendar / 'event' / uid))
       end
 
       def update_event(calendar, uid, **body)
-        unwrap(patch_json(scope / calendar / "event" / uid, body))
+        unwrap(patch_json(scope / calendar / 'event' / uid, body))
       end
     end
   end

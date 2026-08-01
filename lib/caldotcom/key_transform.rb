@@ -26,9 +26,9 @@ module Caldotcom
 
     def camelize_key(key)
       string = key.to_s
-      return string unless string.include?("_")
+      return string unless string.include?('_')
 
-      head, *rest = string.split("_")
+      head, *rest = string.split('_')
       (head + rest.map(&:capitalize).join).to_s
     end
   end

@@ -35,7 +35,7 @@ module Caldotcom
     # Raises ResponseError if the envelope reports an application-level
     # error even though the HTTP status was 2xx.
     def check_envelope!
-      return unless body.is_a?(Hash) && body[:status] == "error"
+      return unless body.is_a?(Hash) && body[:status] == 'error'
 
       raise ResponseError.new(body: body)
     end

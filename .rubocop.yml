@@ -1,0 +1,8 @@
+# GENERATED HEADER by os-sdlc lint-init -- do not remove.
+# Everything below this point is yours: project exemptions live here, never in
+# .rubocop-sdlc.yml (that file is regenerated wholesale and would erase them).
+
+inherit_from: .rubocop-sdlc.yml
+inherit_mode:
+  merge:
+    - Exclude

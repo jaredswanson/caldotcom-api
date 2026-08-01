@@ -33,12 +33,12 @@ module Caldotcom
 
       def users(client_id)
         require_client_secret!
-        ManagedUsers.new(connection, scope / client_id / "users")
+        ManagedUsers.new(connection, scope / client_id / 'users')
       end
 
       def webhooks(client_id)
         require_client_secret!
-        Webhooks.new(connection, scope / client_id / "webhooks")
+        Webhooks.new(connection, scope / client_id / 'webhooks')
       end
 
       private
@@ -46,7 +46,7 @@ module Caldotcom
       def require_client_secret!
         return if @configuration.client_secret?
 
-        raise ConfigurationError, "client_secret is required for oauth-client managed-user and webhook operations"
+        raise ConfigurationError, 'client_secret is required for oauth-client managed-user and webhook operations'
       end
     end
   end

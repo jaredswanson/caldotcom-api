@@ -8,8 +8,8 @@ module Caldotcom
   #   scope = Scope.new("/v2/organizations/9")
   #   scope / "teams" / 3 #=> Scope("/v2/organizations/9/teams/3")
   Scope = Data.define(:prefix) do
-    def /(segment)
-      Scope.new("#{prefix}/#{segment}")
+    def /(other)
+      Scope.new("#{prefix}/#{other}")
     end
 
     def to_s

@@ -6,11 +6,11 @@ module Caldotcom
     # schema (§5 rule 3) — returned raw.
     class Credits < Base
       def available
-        raw(get_json(scope / "available"))
+        raw(get_json(scope / 'available'))
       end
 
       def charge(**body)
-        to_type(Types::Credits, unwrap(post_json(scope / "charge", body)))
+        to_type(Types::Credits, unwrap(post_json(scope / 'charge', body)))
       end
     end
   end

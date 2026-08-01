@@ -25,7 +25,7 @@ module Caldotcom
       end
 
       def select_attrs(klass, normalized)
-        (klass.members - %i[raw]).each_with_object({}) { |attr, memo| memo[attr] = normalized[attr] }
+        (klass.members - %i[raw]).to_h { |attr| [attr, normalized[attr]] }
       end
 
       def underscore(key)

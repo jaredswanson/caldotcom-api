@@ -13,11 +13,11 @@ module Caldotcom
       end
 
       def request_code(**body)
-        unwrap(post_json(scope / "verify-code" / "request", body))
+        unwrap(post_json(scope / 'verify-code' / 'request', body))
       end
 
       def verify(**body)
-        to_type(Types::VerifiedPhone, unwrap(post_json(scope / "verify-code", body)))
+        to_type(Types::VerifiedPhone, unwrap(post_json(scope / 'verify-code', body)))
       end
     end
   end

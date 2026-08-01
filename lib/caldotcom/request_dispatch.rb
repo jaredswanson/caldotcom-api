@@ -34,21 +34,25 @@ module Caldotcom
 
     def delete_response
       headers = request_headers
-      faraday.delete(request.path) { |r| r.params = request.query; r.headers.update(headers) }
+      faraday.delete(request.path) do |r|
+        r.params = request.query
+        r.headers.update(headers)
+      end
     end
 
     def request_headers
       version = request.headers[:api_version] || configuration.api_version
-      headers = { "Content-Type" => "application/json", "Accept" => "application/json" }.merge(auth_headers)
-      headers = headers.merge("cal-api-version" => version) if version
-      headers.merge(request.headers.reject { |k, _| k == :api_version })
+      headers = { 'Content-Type' => 'application/json', 'Accept' => 'application/json' }.merge(auth_headers)
+      headers = headers.merge('cal-api-version' => version) if version
+      headers.merge(request.headers.except(:api_version))
     end
 
     def auth_headers
-      config, headers = configuration, {}
-      headers["Authorization"] = "Bearer #{config.api_key}" if config.api_key
-      headers["x-cal-secret-key"] = config.client_secret if config.client_secret?
-      headers["x-cal-client-id"] = config.client_id if config.client_id
+      config = configuration
+      headers = {}
+      headers['Authorization'] = "Bearer #{config.api_key}" if config.api_key
+      headers['x-cal-secret-key'] = config.client_secret if config.client_secret?
+      headers['x-cal-client-id'] = config.client_id if config.client_id
       headers
     end
   end
