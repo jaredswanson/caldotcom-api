@@ -285,7 +285,7 @@ Root resources:
 | `Calendars` | `list`, `busy_times`, `connect(calendar)`, `save(calendar)`, `check(calendar)`, `credentials(calendar, **)`, `disconnect(calendar, **)`, `ics_feed` → `IcsFeed` (`save`, `check`), `event(calendar, uid)`, `update_event(calendar, uid, **)` |
 | `SelectedCalendars` | `create`, `delete` |
 | `DestinationCalendars` | `replace` |
-| `Conferencing` | `list`, `connect(app)`, `disconnect(app)`, `auth_url(app)`, `oauth_callback(app, **)`, `set_default(app)`, `default` |
+| `Conferencing` | `list`, `connect(app)`, `disconnect(app)`, `auth_url(app)`, `oauth_callback(app, **)`, `make_default(app)`, `default` |
 | `Webhooks` | `list`, `get`, `create`, `update`, `delete`, `delete_all` |
 | `OauthClients` | `list`, `get`, `create`, `update`, `delete`, `users(client_id)` → `ManagedUsers`, `webhooks(client_id)` → `Webhooks` |
 | `ManagedUsers` | `list`, `get`, `create`, `update`, `delete`, `force_refresh(user_id)` |
@@ -309,7 +309,7 @@ Scoped families:
 | `Organizations` (collection — managed-org mount only) | `list`, `create`, `get(id)`, `update(id, **)`, `delete(id)` |
 | `OrganizationScope` | `attributes`, `bookings`, `delegation_credentials`, `memberships`, `roles`, `routing_forms`, `schedules`, `teams`, `users`, `webhooks`, `ooo`, `organizations` |
 | `Users` (collection, org scope) | `list`, `create`, `update(id, **)`, `delete(id)` |
-| `UserScope` | `bookings`, `conferencing` (`list`, `set_default`), `ooo`, `schedules` |
+| `UserScope` | `bookings`, `conferencing` (`list`, `make_default`), `ooo`, `schedules` |
 | `ScopedBookings` | `list`, `references(booking_uid)` (team scope), `report(**)` / `block(**)` (org scope) |
 | `Attributes` | `list`, `get`, `create`, `update`, `delete`, `options(attr_id)` → `AttributeOptions`, `options_by_slug(slug)`, `assignments(user_id)`, `sync_history`, `sync_history_for(user_id)` |
 | `AttributeOptions` | `list`, `create`, `update`, `delete`, `assigned`, `assign(user_id, **)`, `for_user(user_id)`, `unassign(user_id, option_id)`, `update_assignment(user_id, option_id, **)` |
