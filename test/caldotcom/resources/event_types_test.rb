@@ -69,7 +69,7 @@ class EventTypesTest < Minitest::Test
     assert_instance_of Caldotcom::Resources::PrivateLinks, @client.event_types.private_links(2)
   end
 
-  def test_unprocessable_entity_raised_on_four_hundred_twenty_two
+  def test_unprocessable_entity_raised_on_422
     @fake.stub_error(:post, '/v2/event-types', status: 422)
 
     assert_raises(Caldotcom::UnprocessableEntityError) { @client.event_types.create(title: '') }
