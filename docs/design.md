@@ -371,6 +371,14 @@ Booking = Data.define(:uid, :status, :start, :end, :event_type_id, :attendees,
 end
 ```
 
+Booking (above) and Schedule need hand-written `from_h` logic. Every other type is a simple
+struct and is declared in one line via `Types::Support.define`, which appends `:raw` and
+mixes in the standard `.from_h` (ADR-0001):
+
+```ruby
+Attendee = Support.define(:name, :email, :timezone, :phone_number, :language)
+```
+
 ### Polymorphic bookings
 
 `GetBookingsOutput_2026_05_01` is `oneOf` over `BookingOutput_2024_08_13`,
