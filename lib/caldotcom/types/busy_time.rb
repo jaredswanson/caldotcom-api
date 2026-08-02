@@ -2,10 +2,6 @@
 
 module Caldotcom
   module Types
-    BusyTime = Data.define(:start, :end, :title, :source, :raw) do
-      def self.from_h(hash)
-        Support.build(self, hash)
-      end
-    end
+    BusyTime = Support.define(:start, :end, :title, :source)
   end
 end

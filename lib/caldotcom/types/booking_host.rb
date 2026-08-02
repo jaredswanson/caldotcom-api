@@ -2,10 +2,6 @@
 
 module Caldotcom
   module Types
-    BookingHost = Data.define(:id, :name, :email, :username, :timezone, :raw) do
-      def self.from_h(hash)
-        Support.build(self, hash)
-      end
-    end
+    BookingHost = Support.define(:id, :name, :email, :username, :timezone)
   end
 end

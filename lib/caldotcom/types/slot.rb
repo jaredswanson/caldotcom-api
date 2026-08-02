@@ -2,10 +2,6 @@
 
 module Caldotcom
   module Types
-    Slot = Data.define(:start, :end, :attendees, :raw) do
-      def self.from_h(hash)
-        Support.build(self, hash)
-      end
-    end
+    Slot = Support.define(:start, :end, :attendees)
   end
 end

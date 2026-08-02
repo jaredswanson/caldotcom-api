@@ -2,10 +2,6 @@
 
 module Caldotcom
   module Types
-    Workflow = Data.define(:id, :name, :trigger, :steps, :active_on, :raw) do
-      def self.from_h(hash)
-        Support.build(self, hash)
-      end
-    end
+    Workflow = Support.define(:id, :name, :trigger, :steps, :active_on)
   end
 end

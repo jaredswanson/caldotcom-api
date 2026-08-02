@@ -2,10 +2,6 @@
 
 module Caldotcom
   module Types
-    DelegationCredential = Data.define(:id, :workspace_platform, :domain, :enabled, :raw) do
-      def self.from_h(hash)
-        Support.build(self, hash)
-      end
-    end
+    DelegationCredential = Support.define(:id, :workspace_platform, :domain, :enabled)
   end
 end

@@ -2,10 +2,6 @@
 
 module Caldotcom
   module Types
-    Attribute = Data.define(:id, :name, :slug, :type, :enabled, :options, :raw) do
-      def self.from_h(hash)
-        Support.build(self, hash)
-      end
-    end
+    Attribute = Support.define(:id, :name, :slug, :type, :enabled, :options)
   end
 end

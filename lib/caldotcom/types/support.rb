@@ -9,6 +9,22 @@ module Caldotcom
     module Support
       module_function
 
+      # Role mixed into Data.define(...) classes to provide `.from_h`.
+      module FromH
+        def from_h(hash, **extra)
+          Support.build(self, hash, extra)
+        end
+      end
+
+      # Builds a Data.define(...) type with a trailing :raw member and a
+      # `.from_h` that delegates through Support.build.
+      #
+      # @param members [Array<Symbol>] the type's typed attributes (excluding :raw)
+      # @return [Class] a Data.define(...) class extended with FromH
+      def define(*members)
+        Data.define(*members, :raw).tap { |klass| klass.extend(FromH) }
+      end
+
       # @param klass [Class] a Data.define(...) type, whose members include :raw
       # @param hash [Hash] the raw (symbol-keyed, camelCase) API hash
       # @param extra [Hash] additional attributes to merge in (e.g. api_version)

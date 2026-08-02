@@ -2,10 +2,6 @@
 
 module Caldotcom
   module Types
-    OooEntry = Data.define(:id, :start, :end, :reason, :to_user_id, :raw) do
-      def self.from_h(hash)
-        Support.build(self, hash)
-      end
-    end
+    OooEntry = Support.define(:id, :start, :end, :reason, :to_user_id)
   end
 end

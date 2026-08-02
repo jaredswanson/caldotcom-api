@@ -2,10 +2,6 @@
 
 module Caldotcom
   module Types
-    Permission = Data.define(:id, :resource, :action, :raw) do
-      def self.from_h(hash)
-        Support.build(self, hash)
-      end
-    end
+    Permission = Support.define(:id, :resource, :action)
   end
 end

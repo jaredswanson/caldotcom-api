@@ -5,4 +5,7 @@
 One file per decision, `NNNN-kebab-title.md`, created via `/os-adr:create`.
 
 <!-- adr-index:begin -->
+| ID | Title | Status | Date |
+| --- | --- | --- | --- |
+| 0001 | [Declare simple API types via Support.define, not hand-written Data.define boilerplate](0001-declare-simple-api-types-via-support-define-not-hand-written-data-define-boilerplate.md) | Accepted | 2026-08-02 |
 <!-- adr-index:end -->

@@ -2,10 +2,6 @@
 
 module Caldotcom
   module Types
-    ConferencingApp = Data.define(:id, :type, :app_slug, :default, :raw) do
-      def self.from_h(hash)
-        Support.build(self, hash)
-      end
-    end
+    ConferencingApp = Support.define(:id, :type, :app_slug, :default)
   end
 end

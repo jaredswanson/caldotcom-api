@@ -2,10 +2,6 @@
 
 module Caldotcom
   module Types
-    VerifiedEmail = Data.define(:id, :email, :user_id, :team_id, :raw) do
-      def self.from_h(hash)
-        Support.build(self, hash)
-      end
-    end
+    VerifiedEmail = Support.define(:id, :email, :user_id, :team_id)
   end
 end

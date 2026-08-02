@@ -2,10 +2,6 @@
 
 module Caldotcom
   module Types
-    ManagedUser = Data.define(:id, :email, :username, :name, :timezone, :raw) do
-      def self.from_h(hash)
-        Support.build(self, hash)
-      end
-    end
+    ManagedUser = Support.define(:id, :email, :username, :name, :timezone)
   end
 end

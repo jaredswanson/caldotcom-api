@@ -2,10 +2,6 @@
 
 module Caldotcom
   module Types
-    Membership = Data.define(:id, :user_id, :team_id, :role, :accepted, :raw) do
-      def self.from_h(hash)
-        Support.build(self, hash)
-      end
-    end
+    Membership = Support.define(:id, :user_id, :team_id, :role, :accepted)
   end
 end

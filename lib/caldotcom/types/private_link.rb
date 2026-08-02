@@ -2,10 +2,6 @@
 
 module Caldotcom
   module Types
-    PrivateLink = Data.define(:link_id, :booking_url, :expires_at, :max_usage_count, :usage_count, :raw) do
-      def self.from_h(hash)
-        Support.build(self, hash)
-      end
-    end
+    PrivateLink = Support.define(:link_id, :booking_url, :expires_at, :max_usage_count, :usage_count)
   end
 end

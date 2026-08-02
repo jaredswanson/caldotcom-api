@@ -2,11 +2,7 @@
 
 module Caldotcom
   module Types
-    EventType = Data.define(:id, :title, :slug, :length_in_minutes, :description,
-                            :locations, :hosts, :schedule_id, :hidden, :raw) do
-      def self.from_h(hash)
-        Support.build(self, hash)
-      end
-    end
+    EventType = Support.define(:id, :title, :slug, :length_in_minutes, :description,
+                               :locations, :hosts, :schedule_id, :hidden)
   end
 end

@@ -2,10 +2,6 @@
 
 module Caldotcom
   module Types
-    AttributeOption = Data.define(:id, :attribute_id, :value, :slug, :raw) do
-      def self.from_h(hash)
-        Support.build(self, hash)
-      end
-    end
+    AttributeOption = Support.define(:id, :attribute_id, :value, :slug)
   end
 end

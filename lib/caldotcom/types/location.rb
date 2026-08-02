@@ -2,10 +2,6 @@
 
 module Caldotcom
   module Types
-    Location = Data.define(:type, :address, :link, :phone, :raw) do
-      def self.from_h(hash)
-        Support.build(self, hash)
-      end
-    end
+    Location = Support.define(:type, :address, :link, :phone)
   end
 end
