@@ -6,3 +6,9 @@ inherit_from: .rubocop-sdlc.yml
 inherit_mode:
   merge:
     - Exclude
+
+# Test method names describe HTTP statuses (e.g. test_..._on_422); renaming
+# them to normalcase was deliberately reverted in 2745c6a.
+Naming/VariableNumber:
+  Exclude:
+    - 'test/**/*'
